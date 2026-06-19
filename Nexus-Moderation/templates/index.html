@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Moderação</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NEXUS</h1>
+            <p>Sistema de Moderação, Automação e Segurança | Discord Staff</p>
+        </header>
+
+        <nav class="menu">
+            <button class="aba-ativa" data-alvo="anotacoes">Anotações</button>
+            <button data-alvo="resolucoes">Resolução</button>
+            <button data-alvo="calculos">Cálculos Rápidos</button>
+            <button data-alvo="graficos">Gráficos</button>
+            <button data-alvo="sistema">Sistema</button>
+        </nav>
+
+        <!-- ÁREA DE ANOTAÇÕES -->
+        <section id="anotacoes" class="conteudo ativo">
+            <h2>📝 Gerenciador de Anotações</h2>
+            <div class="form-linha">
+                <div class="form-grupo">
+                    <label>👤 Autor / Responsável:</label>
+                    <input type="text" id="autor" placeholder="Seu nome ou cargo">
+                </div>
+                <div class="form-grupo">
+                    <label>🏷️ Categoria:</label>
+                    <select id="categoria-nota">
+                        <option value="Geral">Geral</option>
+                        <option value="Alerta">Alerta</option>
+                        <option value="Infração">Infração</option>
+                        <option value="Ajuda">Ajuda</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grupo">
+                <label>📝 Texto da anotação:</label>
+                <textarea id="texto-anotacao" rows="5" placeholder="Digite aqui a observação, registro ou alerta..."></textarea>
+            </div>
+
+            <div class="botoes-grupo">
+                <button id="salvar-nota">💾 Salvar na Nuvem</button>
+                <button id="ver-notas">📋 Ver Todas</button>
+                <button id="buscar-notas">🔍 Buscar</button>
+                <button id="limpar-notas">🗑️ Limpar Tudo</button>
+            </div>
+
+            <div class="barra-busca">
+                <input type="text" id="texto-busca" placeholder="Buscar por palavra, autor ou categoria...">
+                <button id="executar-busca">🔎</button>
+            </div>
+
+            <div id="lista-anotacoes" class="lista-dados"></div>
+        </section>
+
+        <!-- BANCO DE RESOLUÇÕES → AGORA SUPER INTERATIVO! -->
+        <section id="resolucoes" class="conteudo">
+            <h2>⚖️ Banco de Resoluções</h2>
+            <p class="descricao">Problemas comuns e soluções padronizadas para agilizar moderação</p>
+
+            <div class="barra-acao">
+                <input type="text" id="buscar-resolucao" placeholder="Buscar problema ou solução...">
+                <button id="nova-resolucao">➕ Nova Resolução</button>
+            </div>
+
+            <!-- Formulário para ADICIONAR/EDITAR resolução -->
+            <div id="form-resolucao" class="caixa-formulario oculto">
+                <h3 id="titulo-form-resolucao">Adicionar Nova Resolução</h3>
+                <input type="hidden" id="id-resolucao-editar">
+                
+                <div class="form-grupo">
+                    <label>🔢 Número / Código:</label>
+                    <input type="text" id="resolucao-codigo" placeholder="Ex: 001, SPAM-01">
+                </div>
+
+                <div class="form-grupo">
+                    <label>⚠️ Tipo de Problema:</label>
+                    <input type="text" id="resolucao-problema" placeholder="Ex: Spam em canal de texto">
+                </div>
+
+                <div class="form-grupo">
+                    <label>✅ Ação / Solução:</label>
+                    <textarea id="resolucao-solucao" rows="4" placeholder="Passos, ordem, punições..."></textarea>
+                </div>
+
+                <div class="form-grupo">
+                    <label>🏷️ Categoria:</label>
+                    <select id="resolucao-categoria">
+                        <option value="Conduta">Conduta</option>
+                        <option value="Conteúdo">Conteúdo</option>
+                        <option value="Segurança">Segurança</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="botoes-grupo">
+                    <button id="salvar-resolucao">💾 Salvar</button>
+                    <button id="cancelar-resolucao">❌ Cancelar</button>
+                </div>
+            </div>
+
+            <!-- Lista de resoluções -->
+            <div id="lista-resolucoes" class="lista-dados">
+                <!-- Itens carregam aqui -->
+            </div>
+        </section>
+
+        <!-- CÁLCULOS RÁPIDOS -->
+        <section id="calculos" class="conteudo">
+            <h2>🧮 Cálculos Rápidos</h2>
+            <div class="form-grupo">
+                <input type="text" id="expressao" placeholder="Ex: 150*2 + 45/3">
+                <button id="calcular">Calcular</button>
+            </div>
+            <div id="resultado-calculo" class="resultado"></div>
+            <h3>Histórico</h3>
+            <div id="historico-calculos" class="lista-dados"></div>
+        </section>
+
+        <!-- GRÁFICOS → MELHORADO E MAIS INTERATIVO -->
+        <section id="graficos" class="conteudo">
+            <h2>📊 Gerador de Gráficos Preto & Branco</h2>
+            
+            <div class="form-linha">
+                <div class="form-grupo">
+                    <label>Valores (separados por vírgula):</label>
+                    <input type="text" id="valores-grafico" placeholder="10, 25, 40, 15">
+                </div>
+                <div class="form-grupo">
+                    <label>Rótulos (separados por vírgula):</label>
+                    <input type="text" id="rotulos-grafico" placeholder="Jan, Fev, Mar, Abr">
+                </div>
+            </div>
+
+            <div class="form-grupo">
+                <label>Tipo de Gráfico:</label>
+                <select id="tipo-grafico">
+                    <option value="barra">Barras Verticais</option>
+                    <option value="barraH">Barras Horizontais</option>
+                    <option value="linha">Linha</option>
+                </select>
+            </div>
+
+            <div class="botoes-grupo">
+                <button id="gerar-grafico">📈 Gerar Gráfico</button>
+                <button id="baixar-grafico">💾 Baixar Imagem</button>
+            </div>
+
+            <div id="area-grafico"></div>
+        </section>
+
+        <!-- SISTEMA -->
+        <section id="sistema" class="conteudo">
+            <h2>🔐 Controle do Sistema</h2>
+            <p>Status: <span class="status-ok">ONLINE</span></p>
+            <p>Versão: 1.1.0 | Ambiente: Produção</p>
+            <button id="atualizar-dados">🔄 Atualizar Dados</button>
+        </section>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
